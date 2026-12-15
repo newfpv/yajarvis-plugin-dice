@@ -1,54 +1,69 @@
-<p align="center">
-  <a href="https://github.com/newfpv/yajarvis-plugin-dice/releases/latest"><img src="assets/hero.png" alt="Монетка и кубик — официальный плагин YaJarvis. Подбросить монетку, бросить кубик, выбрать случайное число. И самый простой пример плагина для разработчиков." width="100%"></a>
-</p>
+# Монетка и кубик
 
-<p align="center">
-  <a href="#установка"><img src="assets/btn-install.png" height="44" alt="Установить из панели"></a>&nbsp;&nbsp;
-  <a href="https://github.com/newfpv/yajarvis-plugin-dice/releases/latest"><img src="assets/btn-release.png" height="44" alt="Последний релиз"></a>&nbsp;&nbsp;
-  <a href="https://docs.neewfpv.com/yajarvis/"><img src="assets/btn-wiki.png" height="44" alt="Открыть Вики"></a>
-</p>
+**Официальный плагин [YaJarvis](https://github.com/newfpv/YaJarvis)** · Lua · v1.1.0
 
-<p align="center">
-  <a href="https://github.com/newfpv/yajarvis-plugin-dice/releases/latest"><img src="https://img.shields.io/github/v/release/newfpv/yajarvis-plugin-dice?style=flat-square&amp;label=release&amp;color=23232e&amp;labelColor=14141b" alt="Последний релиз"></a>
-  <a href="https://github.com/newfpv/yajarvis-plugin-dice/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/newfpv/yajarvis-plugin-dice/release.yml?style=flat-square&amp;label=build&amp;color=23232e&amp;labelColor=14141b" alt="Сборка"></a>
-  <a href="https://github.com/newfpv/yajarvis-plugin-dice/stargazers"><img src="https://img.shields.io/github/stars/newfpv/yajarvis-plugin-dice?style=flat-square&amp;color=23232e&amp;labelColor=14141b" alt="Звёзды"></a>
-  <img src="https://img.shields.io/badge/Lua_5.4-23232e?style=flat-square&amp;labelColor=14141b" alt="Lua">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-23232e?style=flat-square&amp;labelColor=14141b" alt="Лицензия MIT"></a>
-</p>
+Подбросить монетку, бросить кубик, выбрать случайное число. И самый простой пример плагина для разработчиков.
 
-<br>
+[![release](https://img.shields.io/github/v/release/newfpv/yajarvis-plugin-dice?color=23232e&labelColor=14141b&style=flat-square)](https://github.com/newfpv/yajarvis-plugin-dice/releases/latest)
+[![build](https://img.shields.io/github/actions/workflow/status/newfpv/yajarvis-plugin-dice/release.yml?label=build&color=23232e&labelColor=14141b&style=flat-square)](https://github.com/newfpv/yajarvis-plugin-dice/actions)
+[![license](https://img.shields.io/badge/license-MIT-23232e?color=23232e&labelColor=14141b&style=flat-square)](LICENSE)
 
-<p align="center">
-  <img src="assets/features.png" alt="Возможности плагина «Монетка и кубик»" width="100%">
-</p>
-
-## Возможности
+## Что умеет
 
 - «Подбрось монетку», «брось кубик», «выбери число от 1 до 100».
 - Работает без интернета.
 - Ассистент сам бросает жребий, когда это нужно в разговоре.
 - Короткий понятный код — пример, с которого удобно начать свой плагин.
 
+## Примеры
+
+| Скажите | Что будет |
+|---|---|
+| «Подбрось монетку» | Орёл |
+| «Брось кубик» | Выпало 4 |
+| «Выбери число от 1 до 100» | 37 |
+
 ## Установка
 
-1. Откройте панель колонки с [YaJarvis](https://github.com/newfpv/YaJarvis).
-2. «Плагины» → «Каталог» → «Монетка и кубик» → «Установить».
+1. Откройте панель колонки с YaJarvis.
+2. **Плагины → Каталог → Монетка и кубик → Установить.**
 
-Колонка сама скачает архив из [последнего релиза](https://github.com/newfpv/yajarvis-plugin-dice/releases/latest), сверит контрольную сумму
-и будет обновлять плагин, когда выйдет новая версия.
+Колонка скачает архив из [последнего релиза](https://github.com/newfpv/yajarvis-plugin-dice/releases/latest), сверит `SHA256SUMS` и дальше будет обновлять плагин сама.
 
 ## Настройки
 
-Настройки плагина — на его странице в панели колонки: «Плагины» → «Монетка и кубик». Там же вход в аккаунт, если он нужен.
+Настраивается на странице плагина в панели: «Плагины» → «Монетка и кубик». Там же вход в аккаунт, если он нужен.
 
-## Для разработчиков
+## Доступ
 
-```sh
-luac -p main.lua                  # проверка синтаксиса (Lua 5.4)
+- Права: `tools` — инструменты для ИИ, `commands` — быстрые фразы без ИИ.
+- В интернет не ходит.
+
+## Как устроен
+
+```
+plugin.json      манифест: id, версия, права, настройки
+main.lua         код плагина (Lua 5.4)
+.github/         сборка и релиз по тегу
 ```
 
-Выпуск версии: поднимите `version` в `plugin.json`, поставьте тег `v<версия>` и отправьте его —
-GitHub Actions соберёт архив, `SHA256SUMS` и опубликует релиз. Каталог плагинов берёт версию из
-[`plugins/index.json`](https://github.com/newfpv/YaJarvis/blob/main/plugins/index.json) ядра — обновите её там же.
+## Разработка
 
-<p align="center"><sub>Официальный плагин <a href="https://github.com/newfpv/YaJarvis">YaJarvis</a> · MIT</sub></p>
+```sh
+luac -p main.lua   # проверить синтаксис (Lua 5.4)
+```
+
+**Выпуск версии.** Поднимите `version` в `plugin.json` и отправьте тег:
+
+```sh
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+GitHub Actions соберёт архив и `SHA256SUMS` и опубликует релиз. Версию в каталоге обновите в
+[`plugins/index.json`](https://github.com/newfpv/YaJarvis/blob/main/plugins/index.json) ядра.
+
+Свой плагин можно начать с этого репозитория — как писать плагины, рассказано в [PLUGIN-AGENT.md](https://github.com/newfpv/YaJarvis/blob/main/docs/PLUGIN-AGENT.md).
+
+## Лицензия
+
+MIT
